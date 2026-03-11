@@ -1,0 +1,81 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div class="box">
+    <h2>Registration Form</h2>  
+    <form onsubmit="return check()">
+    <br>
+    NAME : <input type="text" id="name" placeholder="Enter your name">
+    </br>
+    <br>
+    E-MAIL ID : <input type="email" id="email" placeholder="Enter your email">
+    </br>
+    <br>
+    PASSWORD : <input type="password" id="pass" placeholder="Enter password">
+    </br>
+    <br>
+    CONFIRM PASSWORD : <input type="password" id="cpass" placeholder="Confirm password">
+    </br>
+    <br>
+    <button type="submit">Register</button>
+  </br>
+  </form>
+<div>
+  <script>
+  function check() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const pass = document.getElementById("pass").value;
+    const cpass = document.getElementById("cpass").value;
+
+
+    if (!name) {
+      alert("Name is required");
+      return false;
+    }
+
+
+    if (!email) {
+      alert("Email is required");
+      return false;
+    }
+
+
+    // Easier email pattern
+    const emailPattern = /\S+@\S+\.\S+/;
+    if (!emailPattern.test(email)) {
+      alert("Invalid email format");
+      return false;
+    }
+
+
+    if (!pass) {
+      alert("Password is required");
+      return false;
+    }
+
+
+    if (pass.length < 6) {
+      alert("Password must be 6+ characters");
+      return false;
+    }
+
+
+    if (pass !== cpass) {
+      alert("Passwords do not match");
+      return false;
+    }
+
+
+    alert("Registered successfully!");
+    return true;
+  }
+</script>                                                                                   </body>
+</html>
+
+
